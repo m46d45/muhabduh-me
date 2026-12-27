@@ -14,6 +14,26 @@ export const tools = [
     topics: [],
   },
   {
+    id: "lc-method-selector",
+    title: "LC Method Selector",
+    description:
+      "Decision support for lean construction in field operations: from a site symptom, through 5 Whys root-cause analysis, to lean principles and candidate methods, each with its reasons and literature.",
+    note: "Vercel",
+    appUrl: "https://lc-method-selector.vercel.app/",
+    trackId: "software-lc-method-selector-vercel",
+    topics: ["lean"],
+  },
+  {
+    id: "takt-sim",
+    title: "Takt Sim",
+    description:
+      "Takt planning and takt control simulator for a three-storey rusun: zones, trade trains, disturbances, and control feedback.",
+    note: "Vercel",
+    appUrl: "https://takt-sim.vercel.app/",
+    trackId: "software-takt-sim-vercel",
+    topics: ["lean"],
+  },
+  {
     id: "peta-scp",
     title: "Peta SCP Konstruksi Indonesia",
     description:
