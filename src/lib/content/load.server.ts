@@ -82,6 +82,7 @@ export function postBySlug(slug: string) {
     title: post.title,
     description: post.description,
     date: post.date,
+    author: post.author,
     draft: post.draft,
     html: post.html,
     topics: post.topics.map((slugName) => {

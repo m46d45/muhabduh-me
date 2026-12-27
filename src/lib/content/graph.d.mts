@@ -25,6 +25,7 @@ export type PostRecord = {
   title: string;
   description: string;
   date: string;
+  author: string;
   draft: boolean;
   topics: string[];
   paperIds: string[];
