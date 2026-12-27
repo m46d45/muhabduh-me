@@ -63,8 +63,20 @@ if (paradeListed.authors !== "Muhamad Abduh") fail("penulis Parade berubah");
 if (paradeListed.doi !== null) fail("Parade belum punya DOI");
 if (paradeListed.status !== "in-press") fail("status Parade berubah");
 
-if (published.posts.length !== 0) {
-  fail(`tulisan terbit harus 0, ketemu ${published.posts.length}`);
+const publishedSlugs = ["aplikasi-ai-mutu", "institusi-konstruksi-ramping"];
+if (published.posts.length !== publishedSlugs.length) {
+  fail(`tulisan terbit harus ${publishedSlugs.length}, ketemu ${published.posts.length}`);
+}
+for (const slug of publishedSlugs) {
+  const post = published.posts.find((item) => item.slug === slug);
+  if (!post) fail(`tulisan terbit hilang: ${slug}`);
+  if (post.draft) fail(`tulisan terbit masih draf: ${slug}`);
+  if (post.date !== "2026-12-27") fail(`tanggal ${slug} harus 2026-12-27`);
+  if (post.author !== "Muhamad Abduh") fail(`penulis ${slug} harus Muhamad Abduh`);
+  if (!post.html.includes("<figure") || !post.html.includes("<figcaption>")) {
+    fail(`keterangan gambar tidak terender: ${slug}`);
+  }
+  if (!post.html.includes("<img ")) fail(`gambar tidak terender: ${slug}`);
 }
 if (published.drafts.length !== 4) {
   fail(`harus ada 4 draf, ketemu ${published.drafts.length}`);
@@ -75,8 +87,8 @@ const sampleSlugs = [
   "02-kompetensi-aliran-kerja",
   "03-kontraktor-kecil-lean",
 ];
-if (withDrafts.posts.length !== 3) {
-  fail(`pratinjau harus memuat 3 draf, ketemu ${withDrafts.posts.length}`);
+if (withDrafts.posts.length !== 5) {
+  fail(`pratinjau harus memuat 2 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
 }
 for (const slug of sampleSlugs) {
   if (!withDrafts.posts.some((post) => post.slug === slug && post.draft)) {
@@ -129,14 +141,21 @@ if (!paradeTool?.posts.some((post) => post.slug === paradePost.slug)) {
 
 for (const list of [published.papers, published.tools, published.courses]) {
   for (const item of list) {
-    if (item.posts.length) fail("tautan silang terbit memuat draf");
+    if (item.posts.some((post) => sampleSlugs.includes(post.slug) || post.slug === "draf-contoh")) {
+      fail("tautan silang terbit memuat draf");
+    }
   }
 }
 
-const sampleTitles = withDrafts.posts.map((post) => post.title);
+const sampleTitles = withDrafts.posts.filter((post) => post.draft).map((post) => post.title);
 const rss = (await import("../src/lib/content/graph.mjs")).renderRss(published);
 assertRssWellFormed(rss);
-if (rss.includes("<item>")) fail("RSS terbit berisi item");
+if (!rss.includes("<item>")) fail("RSS terbit tidak berisi item");
+for (const slug of publishedSlugs) {
+  if (!rss.includes(`https://muhabduh.id/blog/${slug}`)) {
+    fail(`RSS tidak memuat ${slug}`);
+  }
+}
 for (const title of sampleTitles) {
   if (rss.includes(title)) fail("RSS memuat judul draf");
 }
@@ -153,18 +172,25 @@ fs.mkdirSync(path.join(root, "screenshots"), { recursive: true });
 fs.writeFileSync(path.join(root, "screenshots", "og-draft-question.png"), png);
 
 const ogPosts = process.env.VERCEL_ENV === "preview" ? withDrafts.posts : published.posts;
+const generatedOg = ogPosts.filter((post) => post.ogImage.includes("/og/blog/"));
 const ogDir = path.join(root, "public/og/blog");
 fs.mkdirSync(ogDir, { recursive: true });
 for (const name of fs.readdirSync(ogDir)) {
-  if (!ogPosts.some((post) => name === `${post.slug}.png`)) {
+  if (!generatedOg.some((post) => name === `${post.slug}.png`)) {
     fs.unlinkSync(path.join(ogDir, name));
   }
 }
-for (const post of ogPosts) {
+for (const post of generatedOg) {
   fs.writeFileSync(
     path.join(ogDir, `${post.slug}.png`),
     renderQuestionPng(post.title),
   );
+}
+for (const post of ogPosts) {
+  if (post.ogImage.includes("/og/blog/")) continue;
+  const relative = post.ogImage.replace("https://muhabduh.id", "");
+  const file = path.join(root, "public", relative);
+  if (!fs.existsSync(file)) fail(`gambar OG tidak ada: ${relative}`);
 }
 
 console.log(

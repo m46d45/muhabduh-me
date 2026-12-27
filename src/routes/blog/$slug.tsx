@@ -19,6 +19,7 @@ export const Route = createFileRoute("/blog/$slug")({
       image: loaderData.ogImage,
       type: "article",
       locale: "id_ID",
+      author: loaderData.author,
     });
   },
   component: BlogPostRoute,

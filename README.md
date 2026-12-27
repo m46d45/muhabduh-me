@@ -17,6 +17,7 @@ TanStack Start (React 19 + Vite) · Tailwind CSS v4 · deployed on Vercel.
 | CV timeline  | `src/data/cv-timeline.ts`                                                               |
 | Networks     | `src/data/networks.ts`                                                                  |
 | Tools        | `src/components/portfolio/software.tsx`                                                 |
+| Blog         | Markdown in `content/blog/*.md`; images in `public/blog/<slug>/`                        |
 | Calendar     | Google Calendar embed + ICS (IDs in `calendar.tsx`)                                     |
 
 ## How to update News / works

@@ -30,6 +30,7 @@ export type BlogPostView = {
   title: string;
   description: string;
   date: string;
+  author: string;
   draft: boolean;
   html: string;
   topics: { slug: string; name: string }[];
@@ -90,11 +91,9 @@ export function BlogPost({ post }: { post: BlogPostView }) {
           dangerouslySetInnerHTML={{ __html: post.html }}
         />
 
+        {post.papers.length > 0 ? (
         <section className="mt-12 rounded-xl border border-border bg-surface p-5 shadow-soft sm:p-6">
           <h2 className="font-display text-lg font-semibold text-ink">Sumber riset</h2>
-          {post.papers.length === 0 ? (
-            <p className="mt-2 text-sm text-muted">Belum ada paper sumber.</p>
-          ) : (
             <ul className="mt-4 space-y-4">
               {post.papers.map((paper) => (
                 <li key={paper.id}>
@@ -135,8 +134,8 @@ export function BlogPost({ post }: { post: BlogPostView }) {
                 </li>
               ))}
             </ul>
-          )}
         </section>
+        ) : null}
 
         {post.tools.length > 0 || post.courses.length > 0 ? (
           <section className="mt-6 rounded-xl border border-border bg-surface p-5 shadow-soft sm:p-6">

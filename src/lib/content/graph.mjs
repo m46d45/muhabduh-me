@@ -85,7 +85,23 @@ function sanitizeHtml(html) {
 
 function renderMarkdown(markdown) {
   const parsed = marked.parse(markdown, { async: false, gfm: true });
-  return sanitizeHtml(String(parsed));
+  return captionFigures(sanitizeHtml(String(parsed)));
+}
+
+/** Italic lines directly under images become figure captions. */
+function captionFigures(html) {
+  return html.replace(
+    /<p>\s*(<img\b[^>]*>)\s*<\/p>\s*<p>\s*<em>([\s\S]*?)<\/em>\s*<\/p>/gi,
+    '<figure class="blog-figure">$1<figcaption>$2</figcaption></figure>',
+  );
+}
+
+function resolveOgImage(value, slug, where) {
+  if (value == null || value === "") return `${SITE_URL}/og/blog/${slug}.png`;
+  const image = asString(value, `${where} ogImage`);
+  if (image.startsWith("https://") || image.startsWith("http://")) return image;
+  if (!image.startsWith("/")) fail(`${where}: ogImage harus path situs atau URL`);
+  return `${SITE_URL}${image}`;
 }
 
 function splitFrontmatter(raw, where) {
@@ -178,6 +194,9 @@ function parsePostFile(name, raw) {
   if (!title.includes("?")) fail(`${where}: judul harus berbentuk pertanyaan`);
   const description = asString(data.description, `${where} description`);
   if (description.length > 220) fail(`${where}: description lebih dari satu kalimat`);
+  const author = data.author == null || data.author === ""
+    ? "Muhamad Abduh"
+    : asString(data.author, `${where} author`);
   const topics = normalizeTopics(data.topics ?? data.topik, where);
   if (topics.length < 1 || topics.length > 4) {
     fail(`${where}: isi 1–4 topik`);
@@ -192,12 +211,14 @@ function parsePostFile(name, raw) {
     title,
     description,
     date: asDateString(data.date, `${where} date`),
+    author,
     draft: data.draft === true,
     preview: data.preview !== false,
     topics,
     paperIds: list(data.papers, "papers"),
     toolIds: list(data.tools, "tools"),
     courseIds: list(data.courses, "courses"),
+    ogImage: resolveOgImage(data.ogImage ?? data.image, slug, where),
     html: renderMarkdown(body.trim()),
   };
 }
@@ -298,7 +319,7 @@ export function buildSiteFromSources(sources, catalogs, options = {}) {
       }),
       related,
       lean: post.topics.includes("lean"),
-      ogImage: `${SITE_URL}/og/blog/${post.slug}.png`,
+      ogImage: post.ogImage,
     };
   });
 

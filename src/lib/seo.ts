@@ -18,6 +18,7 @@ export type PageSeo = {
   type?: "website" | "article";
   /** Open Graph locale, e.g. id_ID. */
   locale?: string;
+  author?: string;
 };
 
 export function absoluteUrl(path = "/"): string {
@@ -33,12 +34,14 @@ export function pageHead({
   image = `${SITE_URL}/portrait.jpg`,
   type = "website",
   locale = "en_US",
+  author,
 }: PageSeo) {
   const url = absoluteUrl(path);
   return {
     meta: [
       { title },
       { name: "description", content: description },
+      ...(author ? [{ name: "author", content: author }] : []),
       { property: "og:type", content: type },
       { property: "og:locale", content: locale },
       { property: "og:site_name", content: SITE_NAME },
