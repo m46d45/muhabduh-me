@@ -196,6 +196,7 @@ export default defineConfig(({ command }) => ({
         { path: "/blog" },
         { path: "/blog/aplikasi-ai-mutu" },
         { path: "/blog/institusi-konstruksi-ramping" },
+        { path: "/blog/pendidikan-komputasi-konstruksi-ai" },
         { path: "/publikasi" },
         { path: "/riset" },
         { path: "/rss.xml" },

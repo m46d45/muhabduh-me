@@ -63,7 +63,16 @@ if (paradeListed.authors !== "Muhamad Abduh") fail("penulis Parade berubah");
 if (paradeListed.doi !== null) fail("Parade belum punya DOI");
 if (paradeListed.status !== "in-press") fail("status Parade berubah");
 
-const publishedSlugs = ["aplikasi-ai-mutu", "institusi-konstruksi-ramping"];
+const publishedSlugs = [
+  "aplikasi-ai-mutu",
+  "institusi-konstruksi-ramping",
+  "pendidikan-komputasi-konstruksi-ai",
+];
+const publishedDates = {
+  "aplikasi-ai-mutu": "2026-12-27",
+  "institusi-konstruksi-ramping": "2026-12-27",
+  "pendidikan-komputasi-konstruksi-ai": "2026-12-29",
+};
 if (published.posts.length !== publishedSlugs.length) {
   fail(`tulisan terbit harus ${publishedSlugs.length}, ketemu ${published.posts.length}`);
 }
@@ -71,12 +80,31 @@ for (const slug of publishedSlugs) {
   const post = published.posts.find((item) => item.slug === slug);
   if (!post) fail(`tulisan terbit hilang: ${slug}`);
   if (post.draft) fail(`tulisan terbit masih draf: ${slug}`);
-  if (post.date !== "2026-12-27") fail(`tanggal ${slug} harus 2026-12-27`);
+  if (post.date !== publishedDates[slug]) fail(`tanggal ${slug} harus ${publishedDates[slug]}`);
   if (post.author !== "Muhamad Abduh") fail(`penulis ${slug} harus Muhamad Abduh`);
   if (!post.html.includes("<figure") || !post.html.includes("<figcaption>")) {
     fail(`keterangan gambar tidak terender: ${slug}`);
   }
   if (!post.html.includes("<img ")) fail(`gambar tidak terender: ${slug}`);
+}
+const komputasiPost = published.posts.find(
+  (item) => item.slug === "pendidikan-komputasi-konstruksi-ai",
+);
+if (!komputasiPost.topics.includes("pendidikan")) {
+  fail("tulisan komputasi harus bertopik pendidikan");
+}
+if (
+  komputasiPost.ogImage !==
+  "https://muhabduh.id/blog/pendidikan-komputasi-konstruksi-ai/sosmed_komputasi_si5102_1x1.jpg"
+) {
+  fail("ogImage tulisan komputasi harus gambar kartu bagikan 1:1");
+}
+for (const src of [
+  "/blog/pendidikan-komputasi-konstruksi-ai/hero_komputasi_si5102_16x9.webp",
+  "/blog/pendidikan-komputasi-konstruksi-ai/kolase_kelas_si5102_16x9.webp",
+  "/blog/pendidikan-komputasi-konstruksi-ai/peta_hierarki_9_aplikasi_si5102_2026.png",
+]) {
+  if (!komputasiPost.html.includes(src)) fail(`gambar naskah hilang: ${src}`);
 }
 if (published.drafts.length !== 4) {
   fail(`harus ada 4 draf, ketemu ${published.drafts.length}`);
@@ -87,8 +115,8 @@ const sampleSlugs = [
   "02-kompetensi-aliran-kerja",
   "03-kontraktor-kecil-lean",
 ];
-if (withDrafts.posts.length !== 5) {
-  fail(`pratinjau harus memuat 2 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
+if (withDrafts.posts.length !== 6) {
+  fail(`pratinjau harus memuat 3 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
 }
 for (const slug of sampleSlugs) {
   if (!withDrafts.posts.some((post) => post.slug === slug && post.draft)) {
