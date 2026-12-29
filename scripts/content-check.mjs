@@ -67,11 +67,13 @@ const publishedSlugs = [
   "aplikasi-ai-mutu",
   "institusi-konstruksi-ramping",
   "belajar-dan-asesmen-zaman-ai",
+  "komputasi-konstruksi-bersama-ai",
 ];
 const publishedDates = {
   "aplikasi-ai-mutu": "2026-12-27",
   "institusi-konstruksi-ramping": "2026-12-27",
   "belajar-dan-asesmen-zaman-ai": "2026-12-29",
+  "komputasi-konstruksi-bersama-ai": "2026-12-29",
 };
 if (published.posts.length !== publishedSlugs.length) {
   fail(`tulisan terbit harus ${publishedSlugs.length}, ketemu ${published.posts.length}`);
@@ -89,6 +91,21 @@ for (const slug of publishedSlugs) {
   }
   if (!post.html.includes("<img ")) fail(`gambar tidak terender: ${slug}`);
 }
+const komputasi = published.posts.find((item) => item.slug === "komputasi-konstruksi-bersama-ai");
+if (!komputasi.topics.includes("pendidikan")) {
+  fail("tulisan komputasi harus bertopik pendidikan");
+}
+if (!komputasi.ogImage.endsWith("/blog/komputasi-konstruksi-bersama-ai/sosmed_komputasi_si5102_1x1.jpg")) {
+  fail("ogImage komputasi harus kartu media sosial 1:1");
+}
+for (const src of [
+  "/blog/komputasi-konstruksi-bersama-ai/hero_komputasi_si5102_16x9_v2.webp",
+  "/blog/komputasi-konstruksi-bersama-ai/kolase_kelas_si5102_16x9.webp",
+  "/blog/komputasi-konstruksi-bersama-ai/peta_hierarki_9_aplikasi_si5102_2026.png",
+]) {
+  if (!komputasi.html.includes(src)) fail(`gambar komputasi hilang: ${src}`);
+  if (!fs.existsSync(path.join(root, "public", src))) fail(`berkas gambar komputasi tidak ada: ${src}`);
+}
 if (published.drafts.length !== 4) {
   fail(`harus ada 4 draf, ketemu ${published.drafts.length}`);
 }
@@ -98,8 +115,8 @@ const sampleSlugs = [
   "02-kompetensi-aliran-kerja",
   "03-kontraktor-kecil-lean",
 ];
-if (withDrafts.posts.length !== 6) {
-  fail(`pratinjau harus memuat 3 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
+if (withDrafts.posts.length !== 7) {
+  fail(`pratinjau harus memuat 4 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
 }
 for (const slug of sampleSlugs) {
   if (!withDrafts.posts.some((post) => post.slug === slug && post.draft)) {
