@@ -5,13 +5,21 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   component: ContactRoute,
-  head: () =>
-    pageHead({
+  head: () => {
+    const head = pageHead({
       title: "Contact — Muhamad Abduh",
       description:
         "Email, office, and links to reach Muhamad Abduh at ITB — teaching, research, and collaboration.",
       path: "/contact",
-    }),
+    });
+    return {
+      ...head,
+      meta: [
+        ...head.meta,
+        { name: "robots", content: "noindex, nofollow" },
+      ],
+    };
+  },
 });
 
 function ContactRoute() {

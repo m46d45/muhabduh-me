@@ -79,7 +79,6 @@ export function personJsonLd(): Record<string, unknown> {
       "@type": "CollegeOrUniversity",
       name: "Institut Teknologi Bandung",
     },
-    email: "mailto:abduh@itb.ac.id",
     sameAs: [
       "https://orcid.org/0000-0001-6926-6665",
       "https://scholar.google.com/citations?user=DctmufgAAAAJ&hl=en",

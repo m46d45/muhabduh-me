@@ -16,19 +16,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import {
+  assembleContactEmail,
+  assembleMailtoHref,
+} from "@/lib/contact-email";
 
 const ORCID = "https://orcid.org/0000-0001-6926-6665";
-const EMAIL = "abduh@itb.ac.id";
 const WHATSAPP = "https://api.whatsapp.com/send?phone=62811200142";
 
 /** Primary row — email, LinkedIn, ORCID, ITB staff, Zoom */
 const primary = [
-  {
-    label: "Email",
-    href: `mailto:${EMAIL}`,
-    icon: Mail,
-    value: EMAIL,
-  },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/muhamad-abduh-5626666",
@@ -97,22 +94,37 @@ const moreLinks = [
   },
 ];
 
+const cardClassName =
+  "group flex w-full items-center gap-4 rounded-xl border border-border bg-surface px-4 py-4 text-left shadow-soft transition-colors duration-150 hover:border-accent/30";
+
 export function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [revealedEmail, setRevealedEmail] = useState<string | null>(null);
+
+  function revealEmail() {
+    const address = assembleContactEmail();
+    setRevealedEmail(address);
+    return address;
+  }
 
   async function copyEmail() {
+    const address = revealEmail();
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(address);
       setCopied(true);
       toast.success("Email copied.");
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error(`Could not copy — ${EMAIL}`);
+      toast.error("Could not copy. The address is shown above.");
     }
+  }
+
+  function openMailApp() {
+    window.location.href = assembleMailtoHref();
   }
 
   function onSubmit(e: FormEvent) {
@@ -127,11 +139,9 @@ export function Contact() {
       return;
     }
     setSending(true);
-    const subject = encodeURIComponent(`Message from ${name.trim()}`);
-    const body = encodeURIComponent(
-      `${message.trim()}\n\n— ${name.trim()}\n${email.trim()}`,
-    );
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    const subject = `Message from ${name.trim()}`;
+    const body = `${message.trim()}\n\n— ${name.trim()}\n${email.trim()}`;
+    window.location.href = assembleMailtoHref({ subject, body });
     window.setTimeout(() => {
       setSending(false);
       setName("");
@@ -170,6 +180,17 @@ export function Contact() {
             .
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={revealEmail}
+              aria-expanded={revealedEmail !== null}
+              aria-controls="contact-email-reveal"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              {revealedEmail ? "Email shown" : "Show email"}
+            </Button>
             <Button type="button" variant="secondary" size="sm" onClick={copyEmail}>
               {copied ? (
                 <Check className="h-3.5 w-3.5" />
@@ -178,12 +199,12 @@ export function Contact() {
               )}
               {copied ? "Copied" : "Copy email"}
             </Button>
-            <Button asChild variant="secondary" size="sm">
-              <a href={`mailto:${EMAIL}`}>
+            {revealedEmail ? (
+              <Button type="button" variant="secondary" size="sm" onClick={openMailApp}>
                 <Mail className="h-3.5 w-3.5" />
-                {EMAIL}
-              </a>
-            </Button>
+                Send email
+              </Button>
+            ) : null}
             <Button asChild variant="secondary" size="sm">
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-3.5 w-3.5" />
@@ -191,10 +212,51 @@ export function Contact() {
               </a>
             </Button>
           </div>
+          <p
+            id="contact-email-reveal"
+            className="mt-3 min-h-5 text-sm text-ink"
+            aria-live="polite"
+          >
+            {revealedEmail ? (
+              <>
+                Email:{" "}
+                <span className="font-medium">{revealedEmail}</span>
+              </>
+            ) : (
+              <span className="text-subtle">
+                The address appears after you choose Show email or Copy email.
+              </span>
+            )}
+          </p>
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div className="space-y-3">
+            <button
+              type="button"
+              onClick={revealEmail}
+              className={cardClassName}
+              aria-expanded={revealedEmail !== null}
+              aria-controls="contact-email-reveal"
+              aria-label={
+                revealedEmail
+                  ? `Email ${revealedEmail}`
+                  : "Show email address"
+              }
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-teal-wash text-accent transition-colors">
+                <Mail className="h-4 w-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-medium uppercase tracking-wider text-subtle">
+                  Email
+                </span>
+                <span className="block truncate text-sm text-ink">
+                  {revealedEmail ?? "Show email address"}
+                </span>
+              </span>
+            </button>
+
             {primary.map((item) => {
               const Icon = item.icon;
               return (
@@ -207,7 +269,7 @@ export function Contact() {
                       ? "noopener noreferrer"
                       : undefined
                   }
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-4 shadow-soft transition-colors duration-150 hover:border-accent/30"
+                  className={cardClassName}
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-teal-wash text-accent transition-colors">
                     <Icon className="h-4 w-4" />
@@ -315,7 +377,7 @@ export function Contact() {
                 <Send className="h-4 w-4" />
               </Button>
               <p className="text-xs text-subtle">
-                Opens your email app to send to {EMAIL}. If nothing opens, use
+                Opens your email app to send the message. If nothing opens, use
                 Copy email or WhatsApp above.
               </p>
             </div>
