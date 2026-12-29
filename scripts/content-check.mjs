@@ -66,11 +66,13 @@ if (paradeListed.status !== "in-press") fail("status Parade berubah");
 const publishedSlugs = [
   "aplikasi-ai-mutu",
   "institusi-konstruksi-ramping",
+  "belajar-dan-asesmen-zaman-ai",
   "komputasi-konstruksi-bersama-ai",
 ];
 const publishedDates = {
   "aplikasi-ai-mutu": "2026-12-27",
   "institusi-konstruksi-ramping": "2026-12-27",
+  "belajar-dan-asesmen-zaman-ai": "2026-12-29",
   "komputasi-konstruksi-bersama-ai": "2026-12-29",
 };
 if (published.posts.length !== publishedSlugs.length) {
@@ -80,7 +82,9 @@ for (const slug of publishedSlugs) {
   const post = published.posts.find((item) => item.slug === slug);
   if (!post) fail(`tulisan terbit hilang: ${slug}`);
   if (post.draft) fail(`tulisan terbit masih draf: ${slug}`);
-  if (post.date !== publishedDates[slug]) fail(`tanggal ${slug} harus ${publishedDates[slug]}`);
+  if (post.date !== publishedDates[slug]) {
+    fail(`tanggal ${slug} harus ${publishedDates[slug]}`);
+  }
   if (post.author !== "Muhamad Abduh") fail(`penulis ${slug} harus Muhamad Abduh`);
   if (!post.html.includes("<figure") || !post.html.includes("<figcaption>")) {
     fail(`keterangan gambar tidak terender: ${slug}`);
@@ -111,8 +115,8 @@ const sampleSlugs = [
   "02-kompetensi-aliran-kerja",
   "03-kontraktor-kecil-lean",
 ];
-if (withDrafts.posts.length !== 6) {
-  fail(`pratinjau harus memuat 3 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
+if (withDrafts.posts.length !== 7) {
+  fail(`pratinjau harus memuat 4 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
 }
 for (const slug of sampleSlugs) {
   if (!withDrafts.posts.some((post) => post.slug === slug && post.draft)) {
