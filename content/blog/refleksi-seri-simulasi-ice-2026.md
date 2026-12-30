@@ -78,6 +78,14 @@ Data per sesi ditampilkan pada tabel dan grafik empat panel berikut. Perlu saya 
 
 *Ringkasan statistik agregat anonim enam sesi Seri Simulasi Konstruksi Ramping ICE Center ITB (September hingga Desember 2026), disajikan secara deskriptif sebagai dasar evaluasi plus dan delta menuju 2027.*
 
+![Grafik rata-rata skor pre-test dan post-test berpasangan pada enam sesi Seri Simulasi ICE 2026](/blog/refleksi-seri-simulasi-ice-2026/01_pre_post_berpasangan_ice_2026_publik.png)
+
+*Rata-rata skor pre-test dan post-test berpasangan pada keenam sesi Seri Simulasi ICE 2026, yang meningkat pada seluruh sesi (233 pasangan tes, skala 0 sampai 10).*
+
+![Grafik profil evaluasi peserta untuk enam indikator pada Seri Simulasi ICE 2026](/blog/refleksi-seri-simulasi-ice-2026/02_profil_evaluasi_ice_2026_publik.png)
+
+*Profil evaluasi peserta pada enam indikator penilaian Seri Simulasi ICE 2026 beserta rentang minimum dan maksimum antarseri (259 respons evaluasi, skala 1 sampai 5).*
+
 ## 4. Membedah *delta*: tiga pelajaran jujur dari ruang simulasi
 
 Dari sisi **plus**, simulasi berbasis peramban terbukti membuat konsep operasi konstruksi terasa lebih nyata dan berhasil menaikkan rata-rata skor pemahaman pada keenam sesi. Namun dari sisi **delta**, ada tiga hal mendasar yang justru menjadi pekerjaan rumah terbesar kami untuk tahun 2027.
@@ -138,16 +146,16 @@ Menutup tahun 2026, keyakinan saya justru semakin jelas: jika hari ini pengetahu
 
 - Abduh, M. (2024). *Manajemen Operasi Konstruksi untuk Peningkatan Kinerja Proyek Konstruksi di Indonesia* [Orasi Ilmiah Guru Besar Institut Teknologi Bandung, 16 Maret 2024]. Bandung: ITB Press.
 - Abduh, M. (rencana terbit 2027). *Operasi Konstruksi: Merancang dan Mengendalikan Sistem Produksi Proyek* [Draf naskah]. Bandung: ITB Press.
-- Ballard, H. G. (2000). *The Last Planner System of Production Control* [Disertasi doktor, University of Birmingham]. `https://bham-theses.eprints-hosting.org/id/eprint/4789/`
+- Ballard, H. G. (2000). *The Last Planner System of Production Control* [Disertasi doktor, University of Birmingham]. https://bham-theses.eprints-hosting.org/id/eprint/4789/
 - Do, D. (2024). *Seni dan Filosofi Konstruksi Ramping* (terj. M. Abduh).
 - Halpin, D. W., & Riggs, L. S. (1992). *Planning and Analysis of Construction Operations*. New York: John Wiley & Sons.
 - Hopp, W. J., & Spearman, M. L. (2011). *Factory Physics* (ed. ke-3). Long Grove, IL: Waveland Press.
 - Koskela, L. (2000). *An Exploration Towards a Production Theory and Its Application to Construction* (VTT Publications 408). Espoo: Technical Research Centre of Finland.
 - Oglesby, C. H., Parker, H. W., & Howell, G. A. (1989). *Productivity Improvement in Construction*. New York: McGraw-Hill.
 - Pound, E. S., Bell, J. H., & Spearman, M. L. (2014). *Factory Physics for Managers*. McGraw-Hill Education.
-- Sacks, R., Koskela, L., Dave, B. A., & Owen, R. (2010). Interaction of Lean and Building Information Modeling in Construction. *Journal of Construction Engineering and Management*, 136(9), 968–980. `https://doi.org/10.1061/(ASCE)CO.1943-7862.0000203`
-- Saurin, T. A., Formoso, C. T., & Guimarães, L. B. M. (2004). Safety and production: an integrated planning and control model. *Construction Management and Economics*, 22(2), 159–169. `https://doi.org/10.1080/0144619042000201367`
-- Shenoy, R. G., & Zabelle, T. R. (2016). New Era of Project Delivery — Project as Production System. *Journal of Project Production Management*, Vol. 1. `https://projectproduction.org/journal/new-era-of-project-delivery-project-as-production-system/`
+- Sacks, R., Koskela, L., Dave, B. A., & Owen, R. (2010). Interaction of Lean and Building Information Modeling in Construction. *Journal of Construction Engineering and Management*, 136(9), 968–980. https://doi.org/10.1061/(ASCE)CO.1943-7862.0000203
+- Saurin, T. A., Formoso, C. T., & Guimarães, L. B. M. (2004). Safety and production: an integrated planning and control model. *Construction Management and Economics*, 22(2), 159–169. https://doi.org/10.1080/0144619042000201367
+- Shenoy, R. G., & Zabelle, T. R. (2016). New Era of Project Delivery — Project as Production System. *Journal of Project Production Management*, Vol. 1. https://projectproduction.org/journal/new-era-of-project-delivery-project-as-production-system/
 - Spearman, M. L., Bell, J. H., & Pound, E. S. (2026). *Operations Science Applied*. Plainfield, IL: Hercher Publishing Inc.
-- Tommelein, I. D., Riley, D. R., & Howell, G. A. (1999). Parade Game: Impact of work flow variability on trade performance. *Journal of Construction Engineering and Management*, 125(5), 304–310. `https://doi.org/10.1061/(ASCE)0733-9364(1999)125:5(304)`
+- Tommelein, I. D., Riley, D. R., & Howell, G. A. (1999). Parade Game: Impact of work flow variability on trade performance. *Journal of Construction Engineering and Management*, 125(5), 304–310. https://doi.org/10.1061/(ASCE)0733-9364(1999)125:5(304)
 - Zabelle, T. R. (2024). *Built to Fail*. Forbes Books.
