@@ -1,4 +1,4 @@
-import { ArrowUpRight, Compass, FlaskConical } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, FlaskConical } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { recordLinkClick } from "@/components/portfolio/link-stats";
 
@@ -97,6 +97,35 @@ export function Research() {
           </p>
         </div>
 
+        <Link
+          to="/riset-2027-2029"
+          onClick={() => {
+            void recordLinkClick("research-topics-2027-2029");
+          }}
+          className="group mt-10 flex flex-col gap-4 rounded-xl border border-accent/25 bg-teal-wash/40 p-6 shadow-soft transition-colors hover:border-accent/45 sm:flex-row sm:items-start sm:gap-6 sm:p-7"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-surface text-accent">
+            <Compass className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-subtle">
+              <span className="rounded-full border border-accent/25 bg-surface px-2 py-0.5 font-medium text-accent">
+                Research topics
+              </span>
+              <span className="font-mono tabular-nums">2027–2029</span>
+            </div>
+            <h3 className="mt-2 font-display text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
+              Research topics 2027–2029
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Opportunities for undergraduate, master's, and doctoral students
+              from ITB and other universities, including co-supervision. The
+              page is in Indonesian.
+            </p>
+          </div>
+          <ArrowRight className="hidden h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-accent sm:mt-1 sm:block" />
+        </Link>
+
         <a
           href="https://sway.cloud.microsoft/wWEXS6mhOhX3RLEL?ref=Link"
           target="_blank"
@@ -104,7 +133,7 @@ export function Research() {
           onClick={() => {
             void recordLinkClick("research-topics-2025-27");
           }}
-          className="group mt-10 flex flex-col gap-4 rounded-xl border border-accent/25 bg-teal-wash/40 p-6 shadow-soft transition-colors hover:border-accent/45 sm:flex-row sm:items-start sm:gap-6 sm:p-7"
+          className="group mt-4 flex flex-col gap-4 rounded-xl border border-accent/25 bg-teal-wash/40 p-6 shadow-soft transition-colors hover:border-accent/45 sm:flex-row sm:items-start sm:gap-6 sm:p-7"
         >
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-surface text-accent">
             <Compass className="h-4 w-4" />

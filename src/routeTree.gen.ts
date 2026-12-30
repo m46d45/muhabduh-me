@@ -22,6 +22,7 @@ import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as PublikasiRouteImport } from './routes/publikasi'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as RisetRouteImport } from './routes/riset'
+import { Route as Riset20272029RouteImport } from './routes/riset-2027-2029'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as TeachingRouteImport } from './routes/teaching'
 import { Route as ToolsRouteImport } from './routes/tools'
@@ -100,6 +101,11 @@ const ResearchRoute = ResearchRouteImport.update({
 const RisetRoute = RisetRouteImport.update({
   id: '/riset',
   path: '/riset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Riset20272029Route = Riset20272029RouteImport.update({
+  id: '/riset-2027-2029',
+  path: '/riset-2027-2029',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/publikasi': typeof PublikasiRoute
   '/research': typeof ResearchRoute
   '/riset': typeof RisetRoute
+  '/riset-2027-2029': typeof Riset20272029Route
   '/rss.xml': typeof RssDotxmlRoute
   '/teaching': typeof TeachingRoute
   '/tools': typeof ToolsRoute
@@ -216,6 +223,7 @@ export interface FileRoutesByTo {
   '/publikasi': typeof PublikasiRoute
   '/research': typeof ResearchRoute
   '/riset': typeof RisetRoute
+  '/riset-2027-2029': typeof Riset20272029Route
   '/rss.xml': typeof RssDotxmlRoute
   '/teaching': typeof TeachingRoute
   '/tools': typeof ToolsRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/publikasi': typeof PublikasiRoute
   '/research': typeof ResearchRoute
   '/riset': typeof RisetRoute
+  '/riset-2027-2029': typeof Riset20272029Route
   '/rss.xml': typeof RssDotxmlRoute
   '/teaching': typeof TeachingRoute
   '/tools': typeof ToolsRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/publikasi'
     | '/research'
     | '/riset'
+    | '/riset-2027-2029'
     | '/rss.xml'
     | '/teaching'
     | '/tools'
@@ -306,6 +316,7 @@ export interface FileRouteTypes {
     | '/publikasi'
     | '/research'
     | '/riset'
+    | '/riset-2027-2029'
     | '/rss.xml'
     | '/teaching'
     | '/tools'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
     | '/publikasi'
     | '/research'
     | '/riset'
+    | '/riset-2027-2029'
     | '/rss.xml'
     | '/teaching'
     | '/tools'
@@ -365,6 +377,7 @@ export interface RootRouteChildren {
   PublikasiRoute: typeof PublikasiRoute
   ResearchRoute: typeof ResearchRoute
   RisetRoute: typeof RisetRoute
+  Riset20272029Route: typeof Riset20272029Route
   RssDotxmlRoute: typeof RssDotxmlRoute
   TeachingRoute: typeof TeachingRoute
   ToolsRoute: typeof ToolsRoute
@@ -472,6 +485,13 @@ declare module '@tanstack/react-router' {
       path: '/riset'
       fullPath: '/riset'
       preLoaderRoute: typeof RisetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/riset-2027-2029': {
+      id: '/riset-2027-2029'
+      path: '/riset-2027-2029'
+      fullPath: '/riset-2027-2029'
+      preLoaderRoute: typeof Riset20272029RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -589,6 +609,7 @@ const rootRouteChildren: RootRouteChildren = {
   PublikasiRoute: PublikasiRoute,
   ResearchRoute: ResearchRoute,
   RisetRoute: RisetRoute,
+  Riset20272029Route: Riset20272029Route,
   RssDotxmlRoute: RssDotxmlRoute,
   TeachingRoute: TeachingRoute,
   ToolsRoute: ToolsRoute,

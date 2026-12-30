@@ -1,6 +1,6 @@
-import { ExternalLink, GraduationCap, Mic2, Users } from "lucide-react";
+import { ArrowRight, ExternalLink, GraduationCap, Mic2, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { TrackedLink } from "@/components/portfolio/link-stats";
+import { recordLinkClick, TrackedLink } from "@/components/portfolio/link-stats";
 import { coreCourses } from "@/data/courses.mjs";
 
 type IceCourse = {
@@ -190,6 +190,18 @@ export function Teaching() {
             Teaching at ITB and joining the wider construction community —
             students, practitioners, and institutions — to learn how we might
             build a little better.
+          </p>
+          <p className="mt-3">
+            <Link
+              to="/riset-2027-2029"
+              onClick={() => {
+                void recordLinkClick("research-topics-2027-2029");
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-2 hover:underline"
+            >
+              Research topics 2027–2029
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </p>
         </div>
 

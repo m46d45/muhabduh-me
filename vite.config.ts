@@ -200,6 +200,7 @@ export default defineConfig(({ command }) => ({
         { path: "/blog/komputasi-konstruksi-bersama-ai" },
         { path: "/publikasi" },
         { path: "/riset" },
+        { path: "/riset-2027-2029" },
         { path: "/rss.xml" },
         ...TOPICS.map((topic) => ({ path: `/topik/${topic.slug}` })),
       ],

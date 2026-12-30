@@ -27,6 +27,12 @@ export function Footer() {
             Blog
           </Link>
           <Link
+            to="/riset-2027-2029"
+            className="text-muted transition-colors hover:text-accent"
+          >
+            Research 2027–2029
+          </Link>
+          <Link
             to="/cv"
             className="text-muted transition-colors hover:text-accent"
           >

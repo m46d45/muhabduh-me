@@ -41,7 +41,7 @@ function RootComponent() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   // Indonesian pages set the document language. Public nav and footer stay
   // English everywhere else.
-  const lang = /^\/(publikasi|riset|dashboard)(\/|$)/.test(pathname) ? "id" : "en";
+  const lang = /^\/(publikasi|riset|riset-2027-2029|dashboard)(\/|$)/.test(pathname) ? "id" : "en";
   return (
     <RootDocument lang={lang}>
       <Outlet />
