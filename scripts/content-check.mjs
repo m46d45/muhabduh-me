@@ -68,12 +68,14 @@ const publishedSlugs = [
   "institusi-konstruksi-ramping",
   "belajar-dan-asesmen-zaman-ai",
   "komputasi-konstruksi-bersama-ai",
+  "refleksi-seri-simulasi-ice-2026",
 ];
 const publishedDates = {
   "aplikasi-ai-mutu": "2026-12-27",
   "institusi-konstruksi-ramping": "2026-12-27",
   "belajar-dan-asesmen-zaman-ai": "2026-12-29",
   "komputasi-konstruksi-bersama-ai": "2026-12-29",
+  "refleksi-seri-simulasi-ice-2026": "2026-12-30",
 };
 if (published.posts.length !== publishedSlugs.length) {
   fail(`tulisan terbit harus ${publishedSlugs.length}, ketemu ${published.posts.length}`);
@@ -115,8 +117,8 @@ const sampleSlugs = [
   "02-kompetensi-aliran-kerja",
   "03-kontraktor-kecil-lean",
 ];
-if (withDrafts.posts.length !== 7) {
-  fail(`pratinjau harus memuat 4 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
+if (withDrafts.posts.length !== 8) {
+  fail(`pratinjau harus memuat 5 tulisan terbit dan 3 draf, ketemu ${withDrafts.posts.length}`);
 }
 for (const slug of sampleSlugs) {
   if (!withDrafts.posts.some((post) => post.slug === slug && post.draft)) {
