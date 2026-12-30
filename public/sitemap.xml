@@ -76,6 +76,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://muhabduh.id/blog/refleksi-seri-simulasi-ice-2026</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://muhabduh.id/topik/lean</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

@@ -198,6 +198,7 @@ export default defineConfig(({ command }) => ({
         { path: "/blog/institusi-konstruksi-ramping" },
         { path: "/blog/belajar-dan-asesmen-zaman-ai" },
         { path: "/blog/komputasi-konstruksi-bersama-ai" },
+        { path: "/blog/refleksi-seri-simulasi-ice-2026" },
         { path: "/publikasi" },
         { path: "/riset" },
         { path: "/riset-2027-2029" },
